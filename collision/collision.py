@@ -41,32 +41,27 @@ def intersectionAreaMultiRect(rects):
         return 0
     for i,rect in enumerate(rects,start = 1):
         if not isCorrectRect (rect):
-            raise Exception("{i} прямоугольник неправильный.")
+            raise Exception(f"{i} прямоугольник неправильный.")
     (x1,y1),(x2,y2) = rects[0]
-    x_right = max(x1,x2)
-    x_left = min(x1,x2)
-    y_bottom = min(y1,y2)
-    y_high = max(y1,y2)
+    x_right = x2
+    x_left = x1
+    y_bottom = y1
+    y_high = y2
     for rect in rects[1:]:
         (x1,y1),(x2,y2) = rect
-        x_right1 = max(x1,x2)
-        x_left1 = min(x1,x2)
-        y_bottom1 = min(y1,y2)
-        y_high1 = max(y1,y2)
-
-        right = min(x_right,x_right1)
-        left = max(x_left,x_left1)
-        bottom = max(y_bottom,y_bottom1)
-        high = min(y_high,y_high1)
+        x_right1 = max(x_left,x1)
+        x_left1 = min(x_right,x2)
+        y_bottom1 = min(y_bottom,y1)
+        y_high1 = max(y_high,y2)
    
-        if right <= left or high <= bottom:
+        if x_right1 <= x_left1 or y_high1 <= y_bottom1:
             return 0
-        x_right = right
-        x_left = left
-        y_bottom = bottom
-        y_high = high
+        x_right = x_right1
+        x_left = x_left1
+        y_bottom = y_bottom1
+        y_high = y_high1
 
-        width = x_right - x_left
-        height = y_high - y_bottom
-        return width*height
+    width = x_right - x_left
+    height = y_high - y_bottom
+    return width*height
 
